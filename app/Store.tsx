@@ -80,7 +80,7 @@ export default function Store({cfg,cats,params:p,path,results,item,stale,brand,b
  {wa()}
  </div>{panel==='mega'&&<div className="mega"><div className="wrap"><div className="between"><h3>Belanja per kategori</h3>{moreLink('Semua Kategori','/kategori')}</div><div className="menuGrid">{cats.map(c=><div key={c.id}><a className="flex" href={link(c)}><img src={c.image} alt=""/><strong>{c.name}</strong></a>{c.subs.slice(0,3).map(s=><a key={s} href={link(c,s)}>{s}</a>)}</div>)}</div></div></div>}
  </header>
- <main>{stale&&<div className="wrap catalogNotice" role="status">Katalog terakhir tersimpan. Konfirmasi kembali stok dan harga melalui WhatsApp sebelum memesan.</div>}{!page&&<>
+ <main>{!page&&<>
  <section className="hero"><div className="campaign"><picture>{cfg.hero==='/hero.webp'&&<source media="(max-width: 700px)" srcSet="/hero-sm.webp"/>}<img src={cfg.hero} alt="Kemasan kraft, kopi dingin, paper cup dan wadah buah" fetchPriority="high"/></picture><svg className="rays" viewBox="0 0 70 66" fill="none" aria-hidden="true"><path d="M12 36Q10 21 7 10M28 39L43 12M39 53L63 44" stroke="currentColor" strokeWidth="7" strokeLinecap="round"/></svg></div>
  <div className="wrap"><div className="heroText"><h1>{parts[0]}{parts.length>1&&<span>{parts.slice(1).join(' ')}<svg viewBox="0 0 170 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12Q70 -6 165 6Q171 7 165 10Q95 6 4 16Q-1 16 2 12" fill="#ff7100"/></svg></span>}</h1>
  <p><span className="copyWide">Temukan kemasan makanan, minuman, plastik, dan perlengkapan usaha untuk pembelian grosir maupun retail.</span><span className="copyShort">Kemasan makanan, minuman, dan perlengkapan usaha untuk grosir maupun retail.</span></p>
