@@ -9,8 +9,8 @@
   "workers_dev": true,
   "preview_urls": false,
   "vars": {
-    "SITE_URL": "",
-    "INDEX_PUBLIC": "false",
+    "SITE_URL": "https://auraplastik.com",
+    "INDEX_PUBLIC": "true",
     "ACCESS_TEAM_DOMAIN": "",
     "ACCESS_AUD": "",
     "ADMIN_EMAIL": ""
