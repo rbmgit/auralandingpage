@@ -1,0 +1,208 @@
+:is(header,main,footer,dialog) :is(a,button,input,select,summary):focus-visible{outline:2px solid #285adc;outline-offset:3px;box-shadow:0 0 0 5px #0735b51a}
+footer :is(a,button):focus-visible,.shopBar button:focus-visible{outline-color:white;outline-offset:-4px}
+button:active:not(:disabled),.btn:active{transform:scale(.975)}
+.header .finder:focus-within{box-shadow:0 0 0 2px var(--blue),0 0 0 5px #0735b514}
+.header .finder input:focus{outline:0;box-shadow:none}
+.bagBtn b.count,.count{border-radius:30px;min-width:19px;width:auto;padding:0 4px;line-height:19px;font-size:.75rem;background:var(--orange);color:var(--ink);font-weight:700;animation:popCount .2s ease-out}
+@keyframes popCount{from{transform:scale(.82);opacity:.55}65%{transform:scale(1.09)}}
+@keyframes appearQty{from{opacity:.35;transform:translateY(2px)}}
+.productWrap,.row a,.row a>div,.pCard,.bagLine>a{min-width:0}
+.row .price,.bagLine .costs b{font-variant-numeric:tabular-nums}
+.productWrap .row .price{flex-shrink:0}
+.step{flex:none;display:grid;justify-items:center;gap:4px;animation:appearQty .18s ease-out}
+.step .qty{border:1px solid #c8d7f3;border-radius:14px;background:white;color:var(--blue)}
+.step .qty button{background:#edf4ff;width:44px;height:44px;border-radius:13px 0 0 13px}
+.step .qty button:last-child{border-radius:0 13px 13px 0}
+.step .qty button:focus-visible,.step .qty input:focus-visible{outline-offset:-2px;box-shadow:none}
+.step .qty input{height:44px;padding:0;width:58px;line-height:1;font-weight:bold;font-size:1rem;color:var(--ink);font-variant-numeric:tabular-nums;border-radius:4px}
+.step small{color:var(--blue);font-size:.875rem;font-weight:700;animation:appearQty .16s ease-out;overflow-wrap:anywhere;max-width:148px;line-height:1.28}
+.step small[role=alert],.filter [role=alert]{color:#a02314;font-size:.83rem;text-align:center}
+.terms{display:block;color:#80501a;margin-top:5px;font-size:.84rem;line-height:1.38;max-width:36em}
+.pCard .step{margin-top:10px;justify-items:start}
+.pCard .step small{text-align:center;width:100%}
+.purchase .terms{margin:0}.purchase .between{flex-wrap:wrap}
+.productWrap .add{animation:appearQty .18s ease-out}
+.cartNote,.undo{background:#eff5ff;color:var(--ink);border-radius:12px;font-size:.9rem;margin-block:8px;padding:10px 14px;line-height:1.4}
+.undo{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:2px;animation:appearQty .2s ease-out}
+.undo button{font-weight:700;color:var(--blue)}
+.productWrap .undo{margin-left:auto;max-width:350px}
+.productWrap .row.inBag .price{min-width:140px}
+.bagLine .costs .step+div{margin-top:0}
+.ux .sheet .scroll{scroll-padding-block:14px}
+.listPage .bagLine{scroll-margin-bottom:260px}
+.shopBar{display:none}
+.catalogTools{margin-block:22px 10px}
+.chipBox{position:relative}
+.chipBox .pills{padding:5px 0;gap:8px;scroll-snap-type:none}
+.chipBox .pills a{background:white;border:1px solid var(--line);padding:0 17px;display:flex;align-items:center;gap:5px;min-height:44px;font-weight:600;color:#3f506d;transition:background .18s,color .18s,border-color .18s}
+.chipBox .pills a[aria-current]{background:var(--blue);color:white;border-color:var(--blue)}
+.chipBox .pills a.parents{color:var(--blue);padding-left:10px}
+.chipBox .pills a:focus-visible{outline-offset:-3px;outline-color:var(--blue)}
+.chipBox .pills a[aria-current]:focus-visible{outline-color:white}
+.chipBox{--fade:60px}
+.chipBox.right .pills{mask-image:linear-gradient(to left,transparent,black var(--fade))}
+.chipBox.left .pills{mask-image:linear-gradient(to right,transparent,black var(--fade))}
+.chipBox.left.right .pills{mask-image:linear-gradient(to right,transparent,black var(--fade),black calc(100% - var(--fade)),transparent)}
+.chipBox>button{position:absolute;top:5px;left:0;width:44px;border:1px solid #dce5f4;border-radius:50%;color:var(--blue);background:#fff;box-shadow:0 2px 9px #081b4017;z-index:1}
+.chipBox>button:last-child{left:auto;right:0}
+.catalogTools .tools{display:flex;margin:12px 0 0;gap:12px}
+.filterBtn,.sortMobile,.sortDesktop{min-height:46px;border-radius:12px;border:1px solid #d9e2ef;font-weight:700;display:flex;gap:9px;align-items:center;padding:0 16px;font-size:.94rem}
+.sortMobile,.sortChoice{display:none}
+.sortDesktop{position:relative;padding:0}
+.sortDesktop svg{position:absolute;left:14px;pointer-events:none}
+.tools .sortDesktop select{max-width:unset;width:auto;height:44px;min-height:44px;border:0;border-radius:12px;padding:0 40px 0 42px}
+.filterBtn.enabled{background:#eff5ff;border-color:#b5c9f7;color:var(--blue)}
+.catalogTools .tags{margin-top:10px;gap:6px}
+.catalogTools .tags a{margin:0;display:inline-flex;align-items:center;gap:8px;font-size:.875rem;background:#eff5ff;color:var(--blue);padding:6px 13px;min-height:38px;overflow-wrap:anywhere;white-space:normal}
+.catalogTools .tags a.clear{background:none;font-weight:bold;text-decoration:underline;text-underline-offset:4px}
+.filterPanel .range{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.filterPanel .range label{min-width:0}
+.filterPanel .filter label{font-size:.92rem}
+.filterPanel .filter :is(select,input){font-size:1rem;border-color:#d6dfec}
+.filterPanel .filterEnd{display:flex;gap:14px;align-items:center}
+.filterEnd button:not(.btn){color:var(--blue);font-size:.91rem;font-weight:bold;flex-shrink:0}
+.filterEnd .btn{padding:0 12px;flex:1;min-width:0;white-space:normal}
+.sortSheet .scroll a{display:flex;align-items:center;justify-content:space-between;padding:14px;border-radius:12px}
+.sortSheet [aria-current],.navBody [aria-current],.navBody .activeNav{background:#eef4ff;color:var(--blue);font-weight:700}
+.ux{--gutter:24px;--slide:translateX(45px);overscroll-behavior:contain;animation:slidePane .2s ease-out}
+.ux::backdrop{background:#03143666;animation:fadePane .18s ease-out}
+.ux.leaving{pointer-events:none;animation:slidePane .16s ease-in reverse both}
+.ux.leaving::backdrop{animation:fadePane .16s ease-in reverse both}
+@keyframes slidePane{from{opacity:0;transform:var(--slide)}to{opacity:1;transform:translate(0)}}
+@keyframes fadePane{from{opacity:0}}
+.ux .sheetTop{padding:calc(14px + env(safe-area-inset-top)) var(--gutter) 14px;flex:none;gap:8px}
+.ux .sheetTop h2{font-size:1.4rem;line-height:1.24}
+.sheetTop .closeBtn,.bagTitle a,.remove{display:inline-flex;align-items:center;justify-content:center;min-height:44px;width:44px;flex:none;border-radius:50%}
+.sheetTop .closeBtn{background:#f0f4fa}
+.sheetTop .closeBtn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ux .scroll{padding:16px var(--gutter);min-height:0;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+.ux .sheetEnd{padding:16px var(--gutter) calc(16px + env(safe-area-inset-bottom));background:white}
+.navPanel{margin-left:0;margin-right:auto;--slide:translateX(-45px);width:min(92vw,410px)}
+.menuLogo{color:var(--blue)}
+.menuLogo img{width:49px;border-radius:50%}
+.navPanel .sheetTop h2{font-size:1.1rem;letter-spacing:-.02em}
+.navBody h3{text-transform:uppercase;letter-spacing:.085em;color:var(--muted);font-size:.78rem;margin:10px 12px}
+.navBody h3:not(:first-child){margin-top:22px}
+.navBody :is(button,a:not(.btn)){width:100%;display:flex;align-items:center;justify-content:flex-start;gap:12px;text-align:left;min-height:48px;border-radius:12px;padding:5px 12px;font-size:1rem;font-weight:bold}
+.navBody :is(button,a) svg{width:20px;height:20px;stroke-width:1.8}
+.navBody button svg:last-child,.navBody .count{margin-left:auto}
+.navBody button[aria-expanded=true] svg:last-child{transform:rotate(180deg)}
+.branches{padding-left:20px}
+.branches :is(button,a:not(.btn)){font-size:.94rem;min-height:44px}
+.branches>div>div{margin-left:10px;padding-left:8px;border-left:2px solid #dfebff}
+.branches>div>div>a:not(.btn){font-weight:400;font-size:.91rem}
+.navContact{margin:24px 0 calc(6px + env(safe-area-inset-bottom));padding:16px;border-radius:16px;background:#f1f6fe}
+.navContact>span{color:var(--muted);font-size:.9rem}
+.navContact .btn{margin-top:16px;width:100%;font-size:.94rem;padding:0 10px}
+.basketPanel{width:min(100vw,490px)}
+.bagTitle{gap:6px;flex:1}
+.bagTitle small{display:block;margin-top:3px}
+.basketPanel .undo,.basketPanel .cartNote{margin:8px var(--gutter) 0;flex:none}
+.ux .lines{padding-block:0 18px}
+.lines .bagLine{padding:17px 0;line-height:1.35}
+.bagLine>.between:first-child{align-items:flex-start}
+.bagLine .between a{overflow-wrap:anywhere;padding-right:3px;letter-spacing:-.012em}
+.bagLine>.between:first-child .remove{margin:-9px -6px -10px 0;color:var(--muted)}
+.bagLine>small{display:block;margin-top:5px}
+.bagLine>.costs{gap:8px;flex-wrap:wrap}
+.bagLine .costs>div:last-child{display:grid;margin-left:auto;text-align:right;gap:3px;overflow-wrap:anywhere}
+.costs b{font-size:1.06rem;color:var(--blue)}
+.summary .between{flex-wrap:wrap;gap:4px 10px}
+.summary .between small{font-weight:400}
+.summary .between b{font-size:1.2rem;overflow-wrap:anywhere}
+.summary p{margin:8px 0 14px;font-size:.87rem;line-height:1.42}
+.summary .continue{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;color:var(--blue);font-size:.95rem;font-weight:700;border-radius:10px;margin-top:4px}
+.summary .btn{min-height:48px}
+.ux .summary{padding-bottom:calc(5px + env(safe-area-inset-bottom))}
+.bagEmpty{overflow:auto;max-width:360px}
+.bagEmpty h3{margin:16px 0 0}
+.bagEmpty p{font-size:.95rem;margin:10px 0 22px}
+.bagEmpty>svg{color:var(--blue)}
+.listPage{max-width:900px;padding:36px 0;min-height:65vh}
+.listPage .scroll{overflow:visible;padding:0;overscroll-behavior:auto}
+.listPage .summary{background:white;position:sticky;bottom:0;padding-inline:0;padding-bottom:calc(4px + env(safe-area-inset-bottom));z-index:2}
+@media(hover:hover){
+  .step .qty button:hover:not(:disabled),.filterBtn:hover,.chipBox .pills a:not([aria-current]):hover,.sheetTop .closeBtn:hover,.bagTitle a:hover,.sortSheet a:hover,.navBody a:not(.btn):hover,.navBody button:hover{background:#e2edff;color:var(--blue)}
+  .bagLine .between .remove:hover{background:#fff2ea;color:#ac3811}
+  .bagLine .between a:hover,.continue:hover{text-decoration:underline}
+}
+@media(max-width:800px){
+  .catalogTools{margin-top:13px}
+  .catalogTools .tools{gap:10px;display:grid;grid-template-columns:1fr 1fr}
+  .catalogTools .tools .sortDesktop{display:none}
+  .sortMobile{display:inline-flex}
+  .sortChoice{display:block;grid-column:2;text-align:center;color:var(--blue);font-size:.875rem;font-weight:bold}
+  .chipBox>button{display:none}
+  .chipBox .pills{gap:7px}
+  .chipBox .pills a{font-size:.9rem;padding:0 14px}
+  .chipBox{--fade:26px}
+  .catalogTools .tags a{min-height:44px}
+  .purchase .goBag{display:none}
+  .shopBar{display:block;position:sticky;bottom:0;z-index:4;background:white;padding:9px var(--g) calc(9px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px #081b4012;animation:appearQty .18s ease-out}
+  .shopBar button{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 6px;background:var(--blue);color:white;border-radius:14px;width:100%;padding:10px 14px;text-align:left;line-height:1.25}
+  .shopBar small{color:white;display:block;font-size:.8rem}
+  .shopBar .viewBag{display:inline-flex;align-items:center;gap:7px;font-size:.91rem;font-weight:700}
+  .shopBar .partial{flex-basis:100%;font-size:.78rem;margin-top:3px}
+  html:has(.shopBar){scroll-padding-bottom:calc(115px + env(safe-area-inset-bottom))}
+  .ux{--gutter:clamp(16px,4.6vw,24px)}
+  .ux.bottom{width:min(100%,600px);inset:auto 0 0;margin:0 auto;height:fit-content;border-radius:24px 24px 0 0;--slide:translateY(50px);max-height:min(92dvh,790px)}
+  .ux.bottom .sheet{height:auto;max-height:min(92dvh,790px)}
+  .ux.bottom .filter{height:auto}
+  .ux.bottom .scroll{flex:1 1 auto}
+  .ux.bottom .sheetTop{padding-block:14px 10px}
+  .ux .sheetTop h2{font-size:1.29rem}
+  .sortSheet .scroll{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+  .filterPanel .sheetEnd{gap:9px;padding-top:12px}
+  .filterPanel .sheetEnd .btn{font-size:.925rem;padding:0 8px}
+  .filterPanel .filterEnd button:not(.btn){font-size:.875rem}
+  .listPage{padding-top:24px}
+}
+@media(max-width:700px){
+  .productWrap .row.inBag{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px 8px;padding-block:16px}
+  .productWrap .row.inBag a{display:block;grid-column:1/-1;border-radius:6px;min-height:44px}
+  .productWrap .row.inBag .step{grid-area:2/2;position:relative;justify-self:end}
+  .productWrap .row.inBag .price{grid-area:2/1;min-width:0;overflow-wrap:anywhere}
+  .productWrap .row.inBag h3{margin-bottom:0}
+  .productWrap .row.inBag .price span{display:block}
+  .step .qty input{width:56px}
+  .row a>div:first-child{overflow-wrap:anywhere}
+  .catalogTools .tools>*{padding-inline:8px}
+  .ux .sheetTop{padding-block:calc(11px + env(safe-area-inset-top)) 11px}
+  .summary p{font-size:.82rem}
+  .summary .between{font-size:.95rem}
+  .summary .between b{font-size:1.06rem}
+  .navPanel .sheetTop h2{font-size:1rem}
+  .pCard .step .qty input{width:46px}
+  .pCard .step .qty,.pCard .step,.pCard .step small{max-width:100%}
+}
+@media(max-width:370px){
+  .shopBar .viewBag svg{display:none}
+  .shopBar button{padding:9px 10px}
+  .shopBar .viewBag{font-size:.845rem}
+  .costs b{font-size:.96rem}
+  .ux .sheetTop h2{font-size:1.16rem}
+  .navPanel .menuLogo h2{font-size:.95rem}
+  .summary .between small{display:block;font-size:.8rem}
+  .menuLogo img{width:41px}
+  .purchase .btn{font-size:.92rem;padding-inline:9px}
+}
+@media(max-height:620px) and (max-width:700px){
+  body:has(.listPage) .header{grid-template-rows:62px;padding-bottom:0}
+  body:has(.listPage) .finder{display:none}
+  .listPage{padding-top:12px}
+  .listPage .summary{padding-top:8px}
+  .listPage .summary p{margin:4px 0 7px}
+  .listPage .bagLine{padding-block:10px}
+}
+@media(max-height:540px){
+  .ux .sheetTop{padding-block:4px}
+  .ux .summary{padding-top:7px}
+  .summary p{margin:3px 0 6px;font-size:.79rem}
+  .summary .continue{margin:0}
+  .bagLine>.costs{margin-top:5px}
+  .lines .bagLine{padding-block:10px}
+  .basketPanel .undo{margin-block:2px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ux,.ux::backdrop,.step,.shopBar,.step small,.undo,.count,.add{animation:none!important}
+}

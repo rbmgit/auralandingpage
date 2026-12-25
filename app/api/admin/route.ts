@@ -1,6 +1,6 @@
 import {env} from 'cloudflare:workers'
 import {z} from 'zod'
-import {getState,log,put,db,makeRow,operations,searchText,base} from '@/db/core'
+import {getState,log,put,db,makeRow,operations,searchText} from '@/db/core'
 import {owner} from '@/db/auth'
 import {normalize} from '@/db/classify'
 import {importFiles} from '@/db/import'
@@ -41,7 +41,7 @@ export async function POST(req:Request){
  const u=await owner()
  if(!u||req.headers.get('X-Aura')!=='admin'||req.headers.get('Sec-Fetch-Site')==='cross-site')return no()
  const origin=req.headers.get('Origin')
- if(!origin||![new URL(req.url).origin,base].includes(origin))return no()
+ if(!origin||origin!==new URL(req.url).origin)return no()
  if(Number(req.headers.get('content-length'))>11000000)return json({error:'Berkas terlalu besar.'},413)
  const actor=u.userId
  try{

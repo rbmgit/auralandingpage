@@ -1,9 +1,7 @@
 import {env} from 'cloudflare:workers'
 import {keys,titles,normalize,classify,display} from './classify'
-import seed from './seed.json'
 import type {Category,Settings,Params,Result,Product} from '../app/model'
 export const db=()=>env.DB!
-export const base='https://aura-plastik-slawi-studio.quick-dell-4917.chatgpt.site'
 export const cfg:Settings={headline:'Kemasan Tepat.\nBisnis Lebih Hebat.',hero:'/hero.webp',banner:'Grosir & Retail • Slawi, Kabupaten Tegal',phone:'0823-2736-4075',address:'Jl. Kartini Gg. I No. RT 01 08, Slawi Kulon, Kecamatan Slawi, Kabupaten Tegal, Jawa Tengah 52419, Indonesia.',weekday:'08:00-17:00',sunday:'08:00-12:00',maps:'https://www.google.com/maps/search/?api=1&query=Toko+Aura+Plastik+Slawi',title:'AURA PLASTIK • Toko Plastik Slawi, Kabupaten Tegal',seo:'Belanja grosir dan retail di toko kemasan Tegal. Temukan cup plastik, thinwall, kemasan makanan dan perlengkapan usaha di AURA PLASTIK Slawi.'}
 const defaults:Category[]=keys.map((id,i)=>({id,name:titles[i],image:'/c'+i+'.webp',visible:true,priority:i+1,home:i<6,subs:[],hidden:[],count:0,counts:{}}))
 export const columns='id slug source name sku stock price unit cat sub brand size material search review featured status images description spec manual origin'.split(' ')
@@ -25,10 +23,7 @@ export function put(key:string,obj:any){return db().prepare('INSERT OR REPLACE I
 export async function getState(){
  const rows=(await db().prepare("SELECT key,value FROM settings WHERE key IN ('init','categories','store')").all<{key:string,value:string}>()).results
  const saved=Object.fromEntries(rows.map(r=>[r.key,JSON.parse(r.value)]))
- if(!saved.init){
- const ops=operations(seed.map(r=>makeRow(r,true)),'init')
- await db().batch([...ops,db().prepare("INSERT INTO log(actor,time,action,detail) SELECT 'AuraPOS',?,'Impor awal','5.410 ID • 1.622 aktif • 3.690 nol • 98 negatif • 16 tanpa harga valid' WHERE NOT EXISTS (SELECT 1 FROM settings WHERE key='init')").bind(new Date().toISOString()),put('init',true)])
- }
+ if(!saved.init)throw new Error('D1 belum diinisialisasi. Impor backup atau jalankan seed sesuai DEPLOYMENT.md.')
  const all:Category[]=saved.categories||structuredClone(defaults)
  const stats=(await db().prepare("SELECT cat,sub,sum(case when stock>0 and status='published' then 1 else 0 end) n FROM products GROUP BY cat,sub ORDER BY sub").all<{cat:string;sub:string;n:number}>()).results
  for(const c of all){

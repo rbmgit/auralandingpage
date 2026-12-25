@@ -4,11 +4,11 @@ Proyek tersendiri. UI React dan TypeScript, Worker Vinext, basis data D1, penyim
 
 ## Aktivasi pemilik
 
-Pertahankan akses privat khusus pemilik. Buka /admin memakai akun pemilik saat AURA_ACCESS bernilai owner-preview. Masuk melalui ChatGPT. ID pengguna yang diverifikasi platform disimpan satu kali di D1. Pengunjung lain tidak bisa mengganti pemilik melalui antarmuka. Sebelum memperluas akses situs, pastikan dasbor bisa dibuka, hapus variabel AURA_ACCESS dan deploy perubahan pengaturan. Jangan mengekspos Worker di luar gerbang identitas Sites. Jika domain berubah, sesuaikan canonical, sitemap, robots dan pemeriksaan origin.
+Ikuti DEPLOYMENT.md untuk Cloudflare Access, D1, R2 dan domain final. Toko publik tidak memerlukan akun; admin memerlukan token Access sah dari email pengelola. Jangan mengaktifkan indeks sebelum validasi.
 
 ## Katalog
 
-Pada kunjungan pertama, satu transaksi menyiapkan produk berstok positif. Harga menggunakan satuan UTAMA yang cocok. Panel Produk mengatur detail, galeri hingga lima foto, kategori dan status. Stok harus positif serta produk harus terbit pada kategori dan subkategori yang terlihat. Arsip tetap disimpan. Gunakan Tinjau kategori untuk barang ambigu dan Tanya Harga untuk melengkapi harga. Produk pilihan dikelola secara editorial, tanpa klaim angka penjualan.
+Siapkan D1 dengan migrasi dan snapshot/seed sebelum kunjungan pertama. Harga menggunakan satuan UTAMA yang cocok. Panel Produk mengatur detail, galeri hingga lima foto, kategori dan status. Stok harus positif serta produk harus terbit pada kategori dan subkategori yang terlihat. Arsip tetap disimpan. Gunakan Tinjau kategori untuk barang ambigu dan Tanya Harga untuk melengkapi harga. Produk pilihan dikelola secara editorial, tanpa klaim angka penjualan.
 
 Untuk mengubah gambar kategori atau produk gunakan JPG, PNG atau WebP hingga 3 MB. Setelah selesai unggah, tekan Simpan perubahan. Galeri pelanggan hanya boleh diisi foto SKU terverifikasi. Gambar kategori dan kampanye merupakan ilustrasi generatif. Perubahan hero paling cocok dengan foto horizontal 3:2 dan bidang kosong di sisi kiri. Pakai dua baris teks untuk efek garis oranye.
 
