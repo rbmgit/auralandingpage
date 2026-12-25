@@ -1,3 +1,16 @@
+# Revisi tanpa R2 — hasil QA terbaru
+ 
+- D1 ID pengguna sudah diisi. Tidak ada binding R2 di Wrangler source maupun build output.
+- Build PASS, TypeScript --noEmit PASS, 9/9 tes autentikasi PASS.
+- Preflight konfigurasi staging PASS tanpa R2, tanpa SITE_URL dan Access (terkunci fail-closed); partial Access tetap ditolak.
+- D1 migrasi dan restore 1.622 produk dari snapshot lokal PASS dengan --local. Tidak ada penulisan remote.
+- HTTP lokal tanpa R2: /, /katalog, /kategori, /tentang, /daftar-belanja, /robots.txt, /sitemap.xml, /api/shop?q=cup, /hero.webp, dan sampel halaman produk 200. Sitemap 1.637 URL; pencarian cup 114 hasil.
+- /admin dan /api/admin tanpa token 403. Rute /media/<key> tanpa bucket 404, tidak crash. Upload admin dinonaktifkan melalui UI dan mendapat 503 eksplisit pada handler tanpa binding; tes upload dengan akun Access asli belum dilakukan.
+- Aset publik, snapshot live, katalog, dan keranjang tidak berubah. Admin memiliki pemilih aset statis kategori/hero dan pemberitahuan bila upload tidak aktif.
+- Belum deploy remote, belum import remote, belum tes akun Access asli atau browser visual lengkap. Supabase Storage belum diintegrasikan. Tidak ada aktivasi R2/billing.
+ 
+## Riwayat audit paket sebelumnya (R2 masih diwajibkan saat itu)
+ 
 # Audit dan QA — AURA PLASTIK V2
 25 Des 2026 WIB. Hasil uji terhadap kode lokal, bukan deployment production.
  

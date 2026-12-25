@@ -28,10 +28,10 @@ Sebelum cutover, cek perubahan website lama setelah snapshot tanggal ini. Jika t
 npx wrangler d1 export DB --remote --config wrangler.jsonc --output backup-before-deploy.sql
 ```
  
-## R2
+## R2 (opsional, default nonaktif)
 R2 lama belum diinventarisasi/diekspor penuh. Snapshot database ini tidak memiliki product images maupun konfigurasi hero/kategori yang mengacu pada /media/; semua aset tampilan default berada di public/ dan ikut ZIP. Mungkin ada object R2 tidak direferensikan, objek baru, atau upload setelah snapshot. Periksa sumber sebelum cutover; transfer object yang masih diperlukan dengan **key persis sama** dan metadata content-type (image/jpeg, image/png atau image/webp). Jangan menebak atau mengganti foto produk.
  
-Untuk setiap object yang diperoleh secara sah dari backup sumber:
+Jika R2 suatu saat diaktifkan, untuk setiap object yang diperoleh secara sah dari backup sumber:
 ```powershell
 npx wrangler r2 object put aura-plastik-media/OBJECT-KEY --remote --file ./backup-media/OBJECT-KEY --content-type image/webp
 ```

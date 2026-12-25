@@ -3,7 +3,9 @@
   "name": "auralandingpage",
   "main": "./worker/index.ts",
   "compatibility_date": "2026-05-15",
-  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
   "workers_dev": true,
   "preview_urls": false,
   "vars": {
@@ -13,11 +15,12 @@
     "ACCESS_AUD": "",
     "ADMIN_EMAIL": ""
   },
-  "d1_databases": [{
-    "binding": "DB",
-    "database_name": "aura-plastik-db",
-    "database_id": "00000000-0000-4000-8000-000000000000",
-    "migrations_dir": "drizzle"
-  }],
-  "r2_buckets": [{"binding": "BUCKET", "bucket_name": "aura-plastik-media"}]
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "aura-plastik-db",
+      "database_id": "66150687-5d06-4aad-95c0-84cd34dc5427",
+      "migrations_dir": "drizzle"
+    }
+  ]
 }

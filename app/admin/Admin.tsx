@@ -13,7 +13,7 @@ async function api(body?:any,path=''){
  if(!r.ok)throw Error(d.error||'Pemeriksaan gagal.')
  return d
 }
-export default function Admin({initial,settings}:{initial:Category[],settings:Settings}){
+export default function Admin({initial,settings,uploadsEnabled}:{initial:Category[],settings:Settings,uploadsEnabled:boolean}){
  const [cats,setCats]=useState(initial),[store,setStore]=useState(settings),[tab,go]=useState(0),[data,set]=useState<any>(null),[create,fresh]=useState(false),[rows,show]=useState<any[]>([]),[count,total]=useState(0),[q,find]=useState(''),[offset,start]=useState(0),[busy,wait]=useState(false),[msg,tell]=useState(''),[preview,inspect]=useState<any>(null),[version,reload]=useState(0)
  const form=useRef<HTMLFormElement>(null)
  useEffect(()=>{let valid=true
@@ -34,8 +34,10 @@ export default function Admin({initial,settings}:{initial:Category[],settings:Se
  function photo(k:string,multi=false){
  const list=(data[k]||'').split(',').filter(Boolean)
  return <div className="upload"><div className="flex">{list.map((src:string,i:number)=><div key={src}><img src={src} alt={'Foto '+(i+1)}/>{multi&&<button type="button" onClick={()=>change(k,list.filter((s:string)=>s!==src).join(','))}>Hapus</button>}</div>)}</div>
- {list.length<5&&<label>{multi?'Tambah foto SKU terverifikasi':k==='hero'?'Ubah foto kampanye':'Gambar kategori'}<input type="file" accept="image/png,image/jpeg,image/webp" onChange={e=>{const f=e.target.files?.[0];if(!f)return;run(async()=>{const pic=await createImageBitmap(f);if(pic.width>8000||pic.height>8000){pic.close();throw Error('Foto maksimal 8.000 piksel per sisi.')}pic.close();const fd=new FormData();fd.append('image',f)
- const r=await api(fd);change(k,multi?[...list,r.path].join(','):r.path)})}}/></label>}<small>JPG, PNG atau WebP hingga 3 MB{multi?' • Maksimal 5 foto':''}</small></div>
+ {!uploadsEnabled&&<p role="status">Unggah foto nonaktif karena penyimpanan belum terhubung. {multi?'Produk bisa disimpan tanpa foto.':'Pilih gambar bawaan di bawah.'}</p>}
+ {!multi&&<label>Gambar bawaan<select value={data[k]||''} onChange={e=>change(k,e.target.value)} required><option value="">Pilih gambar</option>{data[k]?.startsWith('/media/')&&<option value={data[k]}>Foto saat ini</option>}{['/hero.webp',...Array.from({length:12},(_,i)=>'/c'+i+'.webp'),...Array.from({length:6},(_,i)=>'/b'+i+'.webp')].map(src=><option key={src} value={src}>{src}</option>)}</select></label>}
+ {uploadsEnabled&&list.length<5&&<label>{multi?'Tambah foto SKU terverifikasi':k==='hero'?'Ubah foto kampanye':'Gambar kategori'}<input type="file" accept="image/png,image/jpeg,image/webp" onChange={e=>{const f=e.target.files?.[0];if(!f)return;run(async()=>{const pic=await createImageBitmap(f);if(pic.width>8000||pic.height>8000){pic.close();throw Error('Foto maksimal 8.000 piksel per sisi.')}pic.close();const fd=new FormData();fd.append('image',f)
+ const r=await api(fd);change(k,multi?[...list,r.path].join(','):r.path)})}}/></label>}<small>{uploadsEnabled?'JPG, PNG atau WebP hingga 3 MB':'Tidak membutuhkan aktivasi R2'}{multi?' • Maksimal 5 foto':''}</small></div>
  }
  function submitExcel(apply=false){run(async()=>{
  const fd=new FormData(form.current!);if(apply)fd.set('apply',preview.hash)

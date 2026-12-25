@@ -27,13 +27,15 @@ export async function GET(req:Request){
  return json({items:rows.results,count:(count.results[0] as {n:number}).n})
 }
 async function upload(form:FormData,actor:string){
+ const bucket=env.BUCKET
+ if(!bucket)return json({error:'Unggah foto belum aktif. Penyimpanan R2 tidak dikonfigurasi. Data produk tetap dapat disimpan tanpa foto.'},503)
  const f=form.get('image')
  if(!f||typeof f==='string'||f.size<30||f.size>3000000)throw new Invalid('Unggah JPG, PNG, atau WebP maksimal 3 MB.')
  const buf=new Uint8Array(await f.arrayBuffer()),hex=Array.from(buf.slice(0,12),x=>x.toString(16).padStart(2,'0')).join('')
  const ext=hex.startsWith('ffd8ff')?'jpg':hex.startsWith('89504e470d0a1a0a')?'png':hex.startsWith('52494646')&&hex.endsWith('57454250')?'webp':''
  if(!ext||f.type!=='image/'+(ext==='jpg'?'jpeg':ext))throw new Invalid('Format gambar tidak sesuai.')
  const key=crypto.randomUUID()+'.'+ext
- await env.BUCKET!.put(key,buf,{httpMetadata:{contentType:f.type}})
+ await bucket.put(key,buf,{httpMetadata:{contentType:f.type}})
  await log(actor,'Unggah foto',key).run()
  return json({path:'/media/'+key})
 }

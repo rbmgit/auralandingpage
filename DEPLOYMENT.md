@@ -1,4 +1,4 @@
-# AURA PLASTIK V2 — Cloudflare standalone
+# AURA PLASTIK V2 — Cloudflare tanpa R2
 Panduan untuk pemilik (Windows PowerShell atau terminal). **Jangan deploy ke Worker lama sebelum backup dan validasi.** Paket ini tidak melakukan deployment otomatis. Node.js >=22.13 (disarankan 22 LTS terbaru atau 24 LTS).
  
 ## 1. Persiapan GitHub
@@ -8,11 +8,9 @@ Ekstrak ZIP dan unggah **isi** folder proyek (package.json, package-lock.json, a
 npm ci
 npx wrangler login
 npx wrangler whoami
-npx wrangler d1 create aura-plastik-db
-npx wrangler r2 bucket create aura-plastik-media
 ```
  
-Gunakan akun Cloudflare sendiri. Dari hasil D1 create salin database_id yang sebenarnya ke wrangler.jsonc. Nama Worker sudah diatur auralandingpage; jika itu Worker existing, pakai nama staging berbeda dulu dan jangan menimpa produksi tanpa persetujuan. Aktifkan R2 di dashboard bila diminta.
+Gunakan akun Cloudflare sendiri. D1 aura-plastik-db sudah dibuat; ID 66150687-5d06-4aad-95c0-84cd34dc5427 sudah diisi. Verifikasi akun benar sebelum perintah remote. Nama Worker sudah diatur auralandingpage; jika itu Worker existing, pakai nama staging berbeda dulu dan jangan menimpa produksi tanpa persetujuan. R2 tidak diperlukan dan tidak dikonfigurasi dalam paket ini. Tidak perlu aktivasi billing R2.
  
 ## 2. Database: pilih **satu** jalur
 Paket tidak otomatis melakukan seed pada request pengunjung. Inisialisasi dilakukan secara eksplisit agar pertama kali website dibuka tidak gagal karena batas query Worker.
@@ -79,7 +77,7 @@ Node versi 22 terbaru diperlukan untuk menjalankan tes TypeScript langsung. Buil
 - Node version environment variable: NODE_VERSION = 22 (atau 24).
 - Preview builds: OFF dahulu.
 - Protect with Cloudflare Access **untuk seluruh website**: OFF. Access admin diatur terpisah pada dua path di atas.
-- Commit wrangler.jsonc yang telah diisi. Jangan meletakkan credential di Git. Deploy script menolak placeholder ID/domain/AUD.
+- Commit wrangler.jsonc yang telah diisi. Jangan meletakkan credential di Git. Deploy script menolak D1 placeholder, konfigurasi Access parsial, serta domain yang belum valid apabila indexing diaktifkan. Staging dapat di-deploy dengan SITE_URL kosong, INDEX_PUBLIC=false dan seluruh Access vars kosong; admin tetap terkunci 403.
 - Alternatif CLI setelah build: `npm run deploy`.
  
 Jangan klik Deploy sebelum database benar-benar siap dan target Worker benar. Deployment Git akan membangun ulang ketika push; jangan push konfigurasi staging ke branch produksi tanpa review. Jangan set INDEX_PUBLIC=true dulu.
@@ -87,8 +85,8 @@ Jangan klik Deploy sebelum database benar-benar siap dan target Worker benar. De
 ## 5. Uji sebelum indexing
 - Halaman /, /katalog, /kategori, /tentang, /produk/[slug] merespons HTTP 200 dan HTML server memuat konten produk.
 - Cek filter, pencarian, daftar belanja (localStorage), tambah/kurangi jumlah dan WhatsApp.
-- Cek /admin dan /api/admin tanpa akses -> login Access di edge atau 403 dari Worker; akun sah dapat buka dashboard dan lakukan pengujian CRUD pada staging. Uji Excel preview dan upload gambar dengan SKU uji; hapus data uji setelahnya.
-- R2 upload dan GET /media/<key> berfungsi. Foto produk harus sesuai barang.
+- Cek /admin dan /api/admin tanpa akses -> login Access di edge atau 403 dari Worker; akun sah dapat buka dashboard dan lakukan pengujian CRUD pada staging. Uji Excel preview. Upload gambar sengaja dinonaktifkan sampai storage opsional dikonfigurasi.
+- Gambar bawaan dari folder public tetap tampil tanpa R2. Upload foto admin nonaktif; /media/<key> yang tidak tersedia mengembalikan 404 tanpa crash. Admin dapat memilih aset bawaan untuk kategori/hero.
 - Uji mobile dan desktop. Pastikan nomor, alamat, harga dan jam buka benar.
 - Confirm domain, SSL, HTTP 200 dan canonical. Set SITE_URL hanya ke host final, INDEX_PUBLIC menjadi string "true", build dan deploy ulang setelah semua uji selesai.
 - /robots.txt menampilkan sitemap domain benar, /sitemap.xml HTTP 200 dan semua URL absolut domain final. /admin dan /api/ diblokir via robots dan dilindungi Access; jangan menganggap robots.txt sebagai keamanan.
@@ -111,3 +109,14 @@ Referensi resmi:
 - https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
 - https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl
 - https://search.google.com/search-console/
+
+## 7. Penyimpanan foto opsional
+Default: tidak ada binding BUCKET. Semua desain dan aset bawaan tetap tersedia lewat Cloudflare static assets. Snapshot live saat ini tidak memuat referensi foto R2. Tidak ada foto dummy pengganti produk.
+
+Jika nantinya R2 diaktifkan, buat bucket dan tambahkan kembali ke wrangler.jsonc:
+```json
+"r2_buckets": [{"binding": "BUCKET", "bucket_name": "aura-plastik-media"}]
+```
+Pastikan koma JSON benar dan bucket benar-benar ada. Build/deploy ulang setelah pengujian. Upload kembali tersedia otomatis ketika binding BUCKET aktif.
+
+Alternatif Supabase Storage dapat diintegrasikan nanti dengan bucket, project URL, server-side credential, kebijakan akses dan adapter upload/fetch tersendiri. **Adapter Supabase belum diimplementasikan dalam paket ini**; tidak ada service-role key di frontend atau Git. Ketentuan kuota dan billing provider harus diperiksa saat mengaktifkan. Jangan menyimpan gambar besar di D1 hanya agar menghindari R2.
