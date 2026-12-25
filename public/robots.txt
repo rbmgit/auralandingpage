@@ -1,4 +1,0 @@
-User-agent: *
-Disallow: /admin
-Disallow: /api/
-Sitemap: https://aura-plastik-slawi-studio.quick-dell-4917.chatgpt.site/sitemap.xml
