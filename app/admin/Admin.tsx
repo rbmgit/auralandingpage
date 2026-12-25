@@ -9,7 +9,7 @@ const stateNames:any={published:'Terbit',draft:'Draf',archived:'Diarsipkan'}
 async function api(body?:any,path=''){
  const form=body instanceof FormData
  const r=await fetch('/api/admin'+path,body?{method:'POST',headers:{'X-Aura':'admin',...(!form?{'Content-Type':'application/json'}:{})},body:form?body:JSON.stringify(body)}:{cache:'no-store'})
- const d=await r.json() as any
+ const d=await r.json().catch(()=>({error:"Layanan pengelola sementara tidak tersedia. Coba kembali setelah D1 tersedia."})) as any
  if(!r.ok)throw Error(d.error||'Pemeriksaan gagal.')
  return d
 }
@@ -27,7 +27,8 @@ export default function Admin({initial,settings,uploadsEnabled}:{initial:Categor
  function save(){run(async()=>{
  const kind=tab===4?'store':tab===3?'category':'product'
  const d=await api({kind,data:{...data,price:data.price===''||data.price===0?null:data.price},create})
- setCats(d.all);setStore(d.cfg);set(tab===4?d.cfg:null);reload(n=>n+1);tell('Perubahan tersimpan.');window.scrollTo(0,0)
+ if(d.refreshRequired){tell(d.publicationWarning);set(null);return}
+ setCats(d.all);setStore(d.cfg);set(tab===4?d.cfg:null);reload(n=>n+1);tell(d.publicationWarning||'Perubahan tersimpan dan katalog dipublikasikan.');window.scrollTo(0,0)
  })}
  function field(k:string,label:string,type='text',required=false,locked=false){return <label key={k}>{label}{type==='area'?<textarea rows={3} value={data[k]||''} required={required} onChange={e=>change(k,e.target.value)}/>:<input type={type} step="any" value={data[k]??''} readOnly={locked} required={required} onChange={e=>change(k,type==='number'&&e.target.value!==''?Number(e.target.value):e.target.value)}/>}</label>}
  function check(k:string,label:string,binary=false){return <label className="flex"><input type="checkbox" checked={!!data[k]} onChange={e=>change(k,binary?+e.target.checked:e.target.checked)}/>{label}</label>}
@@ -42,11 +43,11 @@ export default function Admin({initial,settings,uploadsEnabled}:{initial:Categor
  function submitExcel(apply=false){run(async()=>{
  const fd=new FormData(form.current!);if(apply)fd.set('apply',preview.hash)
  const d=await api(fd);inspect(d)
- if(d.applied){tell('Impor selesai. '+d.summary);form.current?.reset();const r=await api(null,'?categories=1');setCats(r.all)}
+ if(d.applied){tell('Impor selesai. '+d.summary+(d.publicationWarning?' '+d.publicationWarning:''));form.current?.reset();const r=await api(null,'?categories=1');setCats(r.all)}
  })}
  const newRow={id:'MAN-'+crypto.randomUUID().slice(0,12),name:'',sku:'',stock:0,price:null,unit:'',cat:cats[0].id,sub:cats[0].subs[0]||'',brand:'',size:'',material:'',status:'draft',featured:0,review:0,images:'',description:'',spec:''}
  return <div className="admin"><div className="wrap">
- <div className="between adminHead"><div className="flex"><img src="/logo.webp" alt="AURA PLASTIK"/><h2>Kelola Toko</h2></div><a href="/" target="_blank" className="textLink">Lihat toko</a></div>
+ <div className="between adminHead"><div className="flex"><img src="/logo.webp" alt="AURA PLASTIK"/><h2>Kelola Toko</h2></div><div className="flex"><button className="btn outline" disabled={busy} onClick={()=>run(async()=>{const d=await api({kind:"publish"});tell("Katalog dipublikasikan: "+d.published.count+" produk. Pembaruan lintas lokasi maksimal sekitar 5 menit.")})}>Publikasikan katalog</button><a href="/" target="_blank" className="textLink">Lihat toko</a></div></div>
  <div className="adminTabs">{tabs.map((name,i)=><button className={tab===i?'blue':''} key={name} disabled={busy} onClick={()=>screen(i)}>{name}</button>)}</div>
  {msg&&<div className="notice" role="status">{msg}<button onClick={()=>tell('')}><X size={18}/></button></div>}
  <div className="adminContent">

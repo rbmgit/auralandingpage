@@ -1,10 +1,7 @@
-# AURA PLASTIK V2 — Cloudflare standalone
-
-Website full-stack Vinext + React + Cloudflare Workers dan D1; R2 opsional (default nonaktif). Desain V2 dan fungsi katalog, daftar belanja, WhatsApp, serta admin dipertahankan.
-
-- **DEPLOYMENT.md**: konfigurasi Cloudflare, Access, deployment GitHub, SEO/Google.
-- **MIGRATION.md**: status dan batas data.
-- **AUDIT.md**: pengujian.
-- **OPERASIONAL.md**: petunjuk toko.
-
-Node >=22.13. `npm ci`, `npm run build`. Jangan deploy sebelum konfigurasi dan database siap. Preview dan production harus menggunakan D1 terpisah; R2 hanya jika diaktifkan. Admin dikunci secara default.
+# AURA PLASTIK V3.1 — Static-first Cloudflare catalog
+Upgrade in-place existing website; Vinext, React, Cloudflare Workers/D1, R2 optional. No deployment performed.
+- **MULAI-DI-SINI-V3.1.md** — upgrade production existing, verification, rollback; use this first.
+- **docs/V3_1_AUDIT.md** — root cause, architecture, local QA, benchmark, limitations.
+- **docs/SEO-KEYWORD-STRATEGY.md** and **docs/KEYWORD-CATALOG-MAP.csv** — research and target mapping.
+- Legacy V2 DEPLOYMENT.md/MIGRATION.md/AUDIT.md/MULAI-DI-SINI.md/OPERASIONAL.md are historic references; do not re-seed or create a new production database.
+Node >=22.13. `npm ci`, `npm test`, `npm run build`. Do not deploy without approval.

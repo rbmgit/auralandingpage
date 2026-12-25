@@ -1,3 +1,4 @@
+import {publishCatalog} from '@/db/catalog-publish'
 import {env} from 'cloudflare:workers'
 import {z} from 'zod'
 import {getState,log,put,db,makeRow,operations,searchText} from '@/db/core'
@@ -15,16 +16,19 @@ const hours=z.string().regex(/^([01]\d|2[0-3]):[0-5]\d-([01]\d|2[0-3]):[0-5]\d$/
 const config=z.object({headline:short.max(110),hero:image,banner:short.max(100),phone:short.regex(/^(\+?62|0)[0-9 -]{8,18}$/),address:short,weekday:hours,sunday:hours,maps:z.string().max(1000).regex(/^https:\/\/(?:(?:www\.)?google\.com\/maps|maps\.app\.goo\.gl\/|maps\.google\.com\/)/),title:short,seo:short})
 export async function GET(req:Request){
  if(!await owner())return no()
+ try{
  const p=new URL(req.url).searchParams
  if(p.has('categories'))return json({all:(await getState()).all})
  if(p.has('log'))return json((await db().prepare('SELECT time,action,detail FROM log ORDER BY id DESC LIMIT 100').all()).results)
  const q=normalize(p.get('q')||'').slice(0,120)
- const cond=['(instr(search,?)>0 OR instr(lower(replace(id,\'-\',\'\')),?)>0)']
+ const cond=[q?'(instr(search,?)>0 OR instr(lower(replace(id,\'-\',\'\')),?)>0)':'1=1']
+ const bindings=q?[q,q]:[]
  if(p.has('review'))cond.push('review=1')
  if(p.has('ask'))cond.push('price IS NULL')
  const filter=' FROM products WHERE '+cond.join(' AND ')
- const [rows,count]=await db().batch([db().prepare('SELECT *'+filter+' ORDER BY name,id LIMIT 30 OFFSET ?').bind(q,q,Math.max(0,Number(p.get('offset'))||0)),db().prepare('SELECT count(*) n'+filter).bind(q,q)])
+ const [rows,count]=await db().batch([db().prepare('SELECT *'+filter+' ORDER BY name,id LIMIT 30 OFFSET ?').bind(...bindings,Math.max(0,Math.min(1000000,Number(p.get('offset'))||0))),db().prepare('SELECT count(*) n'+filter).bind(...bindings)])
  return json({items:rows.results,count:(count.results[0] as {n:number}).n})
+ }catch{return json({error:'D1 sementara tidak tersedia atau kuota habis. Coba setelah reset kuota.'},503)}
 }
 async function upload(form:FormData,actor:string){
  const bucket=env.BUCKET
@@ -50,9 +54,12 @@ export async function POST(req:Request){
  if(req.headers.get('content-type')?.includes('multipart/form-data')){
  const form=await req.formData()
  if(form.has('image'))return await upload(form,actor)
- return json(await importFiles(form,actor))
+ const result=await importFiles(form,actor)
+ if(result.applied){try{await publishCatalog()}catch{return json({...result,publicationWarning:'Impor berhasil disimpan, tetapi publikasi katalog gagal. Publikasikan ulang melalui admin.'})}}
+ return json(result)
  }
  const {kind,data,create}=await req.json() as any
+ if(kind==='publish'){try{return json({ok:true,published:await publishCatalog()})}catch{return json({error:'Publikasi gagal. Coba lagi setelah D1 tersedia.'},503)}}
  const {all}=await getState()
  if(kind==='store'){
  const v=config.parse(data)
@@ -84,8 +91,10 @@ export async function POST(req:Request){
  if(new Set(v.subs).size!==v.subs.length||all.filter(c=>c.home&&c.visible).length>6)throw new Invalid('Subkategori harus unik. Maksimal enam kategori aktif di beranda.')
  await db().batch([...ops,put('categories',all.map(({counts,count,...c})=>c)),log(actor,'Kategori',v.name)])
  }else throw new Invalid('Aksi tidak dikenal.')
- const next=await getState()
- return json({ok:true,all:next.all,cfg:next.cfg})
+ let publicationWarning:string|undefined
+ try{await publishCatalog()}catch{publicationWarning='Perubahan tersimpan di D1, tetapi publikasi gagal. Publikasikan ulang melalui admin.'}
+ try{const next=await getState()
+ return json({ok:true,all:next.all,cfg:next.cfg,publicationWarning})}catch{return json({ok:true,refreshRequired:true,publicationWarning:publicationWarning||"Perubahan disimpan, tetapi tampilan admin belum dapat diperbarui. Muat ulang setelah D1 tersedia."})}
  }catch(err){
  if(err instanceof Invalid)return json({error:err.message},400)
  if(err instanceof z.ZodError)return json({error:'Periksa isian '+err.issues.map(v=>v.path.join('.')).join(', ')+'.'},400)

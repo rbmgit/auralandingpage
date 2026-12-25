@@ -1,9 +1,9 @@
 import {env} from 'cloudflare:workers'
-import {keys,titles,normalize,classify,display} from './classify'
-import type {Category,Settings,Params,Result,Product} from '../app/model'
+import {normalize,classify,display} from './classify'
+import type {Category,Settings} from '../app/model'
 export const db=()=>env.DB!
-export const cfg:Settings={headline:'Kemasan Tepat.\nBisnis Lebih Hebat.',hero:'/hero.webp',banner:'Grosir & Retail • Slawi, Kabupaten Tegal',phone:'0823-2736-4075',address:'Jl. Kartini Gg. I No. RT 01 08, Slawi Kulon, Kecamatan Slawi, Kabupaten Tegal, Jawa Tengah 52419, Indonesia.',weekday:'08:00-17:00',sunday:'08:00-12:00',maps:'https://www.google.com/maps/search/?api=1&query=Toko+Aura+Plastik+Slawi',title:'AURA PLASTIK • Toko Plastik Slawi, Kabupaten Tegal',seo:'Belanja grosir dan retail di toko kemasan Tegal. Temukan cup plastik, thinwall, kemasan makanan dan perlengkapan usaha di AURA PLASTIK Slawi.'}
-const defaults:Category[]=keys.map((id,i)=>({id,name:titles[i],image:'/c'+i+'.webp',visible:true,priority:i+1,home:i<6,subs:[],hidden:[],count:0,counts:{}}))
+export {cfg} from './catalog-config'
+import {cfg,defaults} from './catalog-config'
 export const columns='id slug source name sku stock price unit cat sub brand size material search review featured status images description spec manual origin'.split(' ')
 export const publicCols='slug,name,unit,price,cat,sub,size,brand,material,images,description,spec'
 export function searchText(p:any){return [p.source,p.name,p.sku,p.brand,p.size,p.material,p.sub].map(normalize).join(' ')}
@@ -35,38 +35,4 @@ export async function getState(){
  all.sort((a,b)=>a.priority-b.priority)
  const cats=all.filter(c=>c.visible&&c.count).map(c=>({...c,subs:c.subs.filter(s=>c.counts[s]),hidden:[]}))
  return {cfg:(saved.store||cfg) as Settings,cats,all}
-}
-export function scope(cats:Category[]){
- const pairs=cats.flatMap(c=>c.subs.map(s=>c.id+'|'+s))
- return {sql:"stock>0 AND status='published' AND cat||'|'||sub IN (SELECT value FROM json_each(?))",args:[JSON.stringify(pairs)] as any[]}
-}
-export async function product(cats:Category[],slug:string){const {sql,args}=scope(cats);return db().prepare('SELECT '+publicCols+' FROM products WHERE '+sql+' AND slug=?').bind(...args,slug).first<Product>()}
-export async function listing(cats:Category[],p:Params,mode='list'):Promise<Result>{
- const {sql,args}=scope(cats),where=[sql]
- if(mode==='home')where.push('featured=1')
- if(mode==='related'){where.push('slug<>?');args.push(p.exclude)}
- if(mode==='bag'){where.push('slug IN (SELECT value FROM json_each(?))');args.push(JSON.stringify(p.slugs.split(',').slice(0,100)))}
- if(p.usaha && /^[0-5]$/.test(p.usaha)){
- const groups=[[0],[1,5],[4],[2,3,1],[6,2],[7,5]][+p.usaha]
- where.push('cat in (select value from json_each(?))');args.push(JSON.stringify(groups.map(i=>keys[i])))
- }
- for(const key of ['cat','sub','brand','size','material'])if(p[key]){where.push(key+'=?');args.push(p[key])}
- for(const k of ['min','max'])if(p[k]&&Number.isFinite(+p[k])){where.push('price'+(k==='min'?'>=':'<=')+'?');args.push(+p[k])}
- if(p.q){
- const terms=p.q.slice(0,120).toLowerCase().replace(/thin\s*wall/g,'thinwall').replace(/(\d)\s+(oz|ml|cm|kg|gr|mm)/g,'$1$2').split(/\s+/).map(normalize).filter(Boolean).slice(0,8)
- for(const term of terms){
- where.push('(instr(search,?)>0 OR cat IN (select value from json_each(?)))')
- args.push(term,JSON.stringify(cats.filter(c=>normalize(c.name).includes(term)).map(c=>c.id)))
- }
- }
- const from=' FROM products WHERE '+where.join(' AND ')
- const order=({murah:'price is null,price',mahal:'price is null,price DESC',az:'name COLLATE NOCASE',za:'name COLLATE NOCASE DESC'} as Params)[p.sort]
- const limit=mode==='bag'?100:mode==='list'?24:mode==='home'?8:5
- const offset=Math.max(0,Math.min(1e6,parseInt(p.offset)||0))
- const stmt=db().prepare('SELECT '+publicCols+from+' ORDER BY '+(typeof order==='string'?order:'featured DESC')+',name,slug LIMIT ? OFFSET ?').bind(...args,limit,offset)
- if(mode!=='list'){const items=(await stmt.all<Product>()).results;return {items,total:items.length,facets:{}}}
- const fields=['brand','material','size']
- const [items,summary]=await db().batch([stmt,db().prepare('SELECT count(*) total,'+fields.map(k=>'json_group_array(distinct '+k+') '+k).join(',')+from).bind(...args)])
- const meta=summary.results[0] as any
- return {items:items.results as Product[],total:meta.total,facets:Object.fromEntries(fields.map(k=>[k,JSON.parse(meta[k]||'[]').filter(Boolean).sort((a:string,b:string)=>a.localeCompare(b,'id',{numeric:true}))]))}
 }

@@ -1,0 +1,4 @@
+import {keys,titles} from './classify.ts'
+import type {Category,Settings} from '../app/model'
+export const cfg:Settings={headline:'Kemasan Tepat.\nBisnis Lebih Hebat.',hero:'/hero.webp',banner:'Grosir & Retail • Slawi, Kabupaten Tegal',phone:'0823-2736-4075',address:'Jl. Kartini Gg. I No. RT 01 08, Slawi Kulon, Kecamatan Slawi, Kabupaten Tegal, Jawa Tengah 52419, Indonesia.',weekday:'08:00-17:00',sunday:'08:00-12:00',maps:'https://www.google.com/maps/search/?api=1&query=Toko+Aura+Plastik+Slawi',title:'AURA PLASTIK • Toko Plastik Slawi, Kabupaten Tegal',seo:'Belanja grosir dan retail di toko kemasan Tegal. Temukan cup plastik, thinwall, kemasan makanan dan perlengkapan usaha di AURA PLASTIK Slawi.'}
+export const defaults:Category[]=keys.map((id,i)=>({id,name:titles[i],image:'/c'+i+'.webp',visible:true,priority:i+1,home:i<6,subs:[],hidden:[],count:0,counts:{}}))

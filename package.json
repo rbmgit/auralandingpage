@@ -14,7 +14,10 @@
     "db:generate": "drizzle-kit generate",
     "deploy": "node scripts/check-production.mjs && wrangler deploy",
     "seed:generate": "node --experimental-strip-types scripts/generate-seed.mjs",
-    "test": "node --experimental-strip-types --test tests/*.test.mjs"
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "catalog:bootstrap": "node scripts/catalog-bootstrap.mjs",
+    "catalog:publish": "node scripts/publish-catalog.mjs",
+    "catalog:benchmark": "node scripts/benchmark-catalog.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",
